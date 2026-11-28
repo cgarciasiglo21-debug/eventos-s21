@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Registro de Eventos S21</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f3f5f8; --surface: #ffffff; --sunken: #e9edf2; --fg: #16202c; --muted: #5a6676; --line: #d5dbe3;
+  --ink: #12355b; --ink-fg: #ffffff; --accent: #d9822b; --accent-soft: #fbecdc;
+  --good: #1d7a4f; --good-soft: #dff2e8; --bad: #b23b3b; --bad-soft: #f8e1e1;
+  --font-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --radius: 10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0f151d; --surface: #17202b; --sunken: #1e2935; --fg: #e6ebf1; --muted: #9aa7b6; --line: #2c3946;
+  --ink: #6fa4dc; --ink-fg: #0b1520; --accent: #f0a256; --accent-soft: #3a2a1a;
+  --good: #5cc592; --good-soft: #163327; --bad: #ef8080; --bad-soft: #3a1c1c; color-scheme: dark } }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font-body); }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 16px; }
+.brand h1 { font-size: 1.4rem; font-weight: 800; }
+.brand p { margin: 0; color: var(--muted); font-size: .85rem; }
+.status { font-size: .8rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.dot.ok { background: var(--good); } .dot.err { background: var(--bad); }
+main { padding-block: 24px 64px; }
+.notice { border: 1px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: var(--radius); margin-bottom: 18px; font-size: .9rem; }
+.notice.bad { border-color: var(--bad); background: var(--bad-soft); }
+
+.form-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+@media (max-width: 860px) { .form-grid { grid-template-columns: minmax(0, 1fr); } }
+fieldset { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: 18px 20px 20px; margin: 0 0 16px; min-width: 0; }
+legend { font: 700 1rem var(--font-display); padding: 0 6px; display: flex; gap: 8px; align-items: center; }
+legend .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--ink-fg); font-size: .75rem; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.fields .full { grid-column: 1 / -1; }
+@media (max-width: 560px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+.f { display: flex; flex-direction: column; gap: 5px; font-size: .82rem; font-weight: 600; }
+.f .hint { font-weight: 400; color: var(--muted); font-size: .76rem; }
+.req { color: var(--accent); }
+input, select, textarea { font: 400 .95rem var(--font-body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; width: 100%; min-width: 0; }
+input[type="number"] { font-variant-numeric: tabular-nums; }
+textarea { min-height: 70px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.money { position: relative; display: block; }
+.money::before { content: "$"; position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .9rem; }
+.money input { padding-left: 22px; }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 8px 12px; font-size: .88rem; font-weight: 500; cursor: pointer; }
+.seg input:checked + label { background: var(--ink); color: var(--ink-fg); border-color: var(--ink); }
+.seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chip { font: 500 .78rem var(--font-body); border: 1px dashed var(--line); background: transparent; color: var(--muted); border-radius: 99px; padding: 4px 10px; cursor: pointer; }
+.chip.on { border-style: solid; border-color: var(--ink); color: var(--ink); background: var(--sunken); }
+.inline { display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: .85rem; }
+.inline input { width: auto; }
+
+aside.calc { position: sticky; top: 16px; background: var(--ink); color: var(--ink-fg); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+@media (max-width: 860px) { aside.calc { position: static; } }
+aside.calc h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; opacity: .8; }
+.kv { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-bottom: 1px solid color-mix(in srgb, var(--ink-fg) 18%, transparent); padding-bottom: 8px; }
+.kv span { font-size: .85rem; opacity: .85; }
+.kv b { font: 700 1.15rem var(--font-display); font-variant-numeric: tabular-nums; }
+.kv.big b { font-size: 1.8rem; }
+.calc .q { font-size: .82rem; opacity: .85; margin: 0; }
+.btn { font: 600 .92rem var(--font-display); border-radius: 8px; padding: 10px 18px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--fg); width: 100%; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #1b1006; }
+.btn.ghost { background: transparent; color: var(--ink-fg); border-color: color-mix(in srgb, var(--ink-fg) 40%, transparent); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.msg { font-size: .86rem; padding: 8px 10px; border-radius: 6px; background: color-mix(in srgb, var(--ink-fg) 14%, transparent); }
+.msg:empty { display: none; }
+
+.done { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; max-width: 620px; margin: 0 auto; }
+.done h2 { font-size: 1.5rem; margin-bottom: 6px; }
+.done p { color: var(--muted); margin: 0 0 16px; }
+.done dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0 0 20px; font-size: .92rem; }
+.done dt { color: var(--muted); } .done dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.done .btn { width: auto; }
+footer { color: var(--muted); font-size: .78rem; text-align: center; padding-bottom: 32px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><h1>Registro de Eventos</h1><p>Marketing S21 · Trade — un formulario por evento realizado</p></div>
+    <div class="status"><span class="dot" id="st-dot"></span><span id="st-text">Comprobando conexión…</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" id="notice" hidden></div>
+
+  <form id="ev-form" class="form-grid" novalidate>
+    <div>
+      <fieldset>
+        <legend><span class="n">1</span> Datos del evento</legend>
+        <div class="fields">
+          <label class="f full">Nombre del evento <span class="req">*</span>
+            <input id="f-evento" required placeholder="Ej. Showroom regreso a clases UIO">
+          </label>
+          <label class="f">Fecha del evento <span class="req">*</span>
+            <input id="f-fecha" type="date" required>
+          </label>
+          <label class="f">Fecha de cierre <span class="hint">Solo si duró varios días</span>
+            <input id="f-fechaFin" type="date">
+          </label>
+          <label class="f">Ciudad <span class="req">*</span>
+            <input id="f-ciudad" list="dl-ciudad" required placeholder="Quito, Guayaquil, Cuenca…">
+          </label>
+          <label class="f">Tipo de evento <span class="req">*</span>
+            <select id="f-tipo" required><option value="">Selecciona…</option></select>
+          </label>
+          <label class="f">Responsable <span class="req">*</span>
+            <input id="f-responsable" list="dl-resp" required placeholder="Ej. GEBE" autocapitalize="characters">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">2</span> Público y marcas</legend>
+        <div class="fields">
+          <div class="f full">Segmento <span class="req">*</span>
+            <div class="seg" role="radiogroup" aria-label="Segmento">
+              <input type="radio" name="segmento" id="s-corp" value="Corporativo"><label for="s-corp">Corporativo</label>
+              <input type="radio" name="segmento" id="s-cons" value="Consumo"><label for="s-cons">Consumo</label>
+            </div>
+          </div>
+          <div class="f full">Grupo objetivo <span class="req">*</span>
+            <div class="seg" role="radiogroup" aria-label="Grupo objetivo">
+              <input type="radio" name="grupo" id="g-canales" value="Canales"><label for="g-canales">Canales</label>
+              <input type="radio" name="grupo" id="g-uf" value="Usuario final"><label for="g-uf">Usuario final</label>
+              <input type="radio" name="grupo" id="g-ambos" value="Canales y usuario final"><label for="g-ambos">Ambos</label>
+            </div>
+          </div>
+          <label class="f">N.º de asistentes
+            <input id="f-asistentes" type="number" min="0" step="1" placeholder="0">
+          </label>
+          <label class="f">Leads / oportunidades generadas
+            <input id="f-leads" type="number" min="0" step="1" placeholder="0">
+          </label>
+          <label class="f full">Marcas participantes <span class="hint">Escribe separadas por coma o toca las sugeridas</span>
+            <input id="f-marcas" placeholder="HP, Dell, Epson…">
+            <span class="chips" id="brand-chips"></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">3</span> Inversión</legend>
+        <div class="fields">
+          <label class="f">Gasto total del evento <span class="req">*</span>
+            <span class="money"><input id="f-gastoTotal" type="number" min="0" step="0.01" placeholder="0.00"></span>
+          </label>
+          <label class="f">Aporte comprometido por marcas <span class="hint">Fondos que las marcas aportan</span>
+            <span class="money"><input id="f-aporteMarcas" type="number" min="0" step="0.01" placeholder="0.00"></span>
+          </label>
+          <label class="f">Gasto cubierto por marcas <span class="hint">Lo que efectivamente pagaron las marcas</span>
+            <span class="money"><input id="f-gastoMarcas" type="number" min="0" step="0.01" placeholder="0.00"></span>
+          </label>
+          <label class="f">Gasto S21 <span class="hint">Se calcula: gasto total − gasto marcas</span>
+            <span class="money"><input id="f-gastoS21" type="number" readonly tabindex="-1"></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">4</span> Resultados</legend>
+        <div class="fields">
+          <label class="f full">Utilidad real generada <span class="hint">Para calcular el ROI</span>
+            <span class="money"><input id="f-utilidad" type="number" step="0.01" placeholder="0.00"></span>
+          </label>
+          <label class="f">Ventas del período, año anterior <span class="hint">Mismo período del año pasado</span>
+            <span class="money"><input id="f-ventasAA" type="number" min="0" step="0.01" placeholder="0.00"></span>
+          </label>
+          <label class="f">Ventas del período, año actual
+            <span class="money"><input id="f-ventasActual" type="number" min="0" step="0.01" placeholder="0.00"></span>
+          </label>
+          <div class="f full">¿Se hizo encuesta de satisfacción?
+            <div class="seg" role="radiogroup" aria-label="Encuesta">
+              <input type="radio" name="encuesta" id="e-si" value="SI"><label for="e-si">Sí</label>
+              <input type="radio" name="encuesta" id="e-no" value="NO" checked><label for="e-no">No</label>
+            </div>
+          </div>
+          <label class="f full">Link o referencia de la encuesta / informe
+            <input id="f-linkEncuesta" placeholder="https://forms.cloud.microsoft/… o asunto del correo">
+          </label>
+          <label class="f full">Observaciones
+            <textarea id="f-observaciones" placeholder="Aprendizajes, oportunidades de mejora, acuerdos con marcas…"></textarea>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">5</span> Clave del equipo</legend>
+        <div class="fields">
+          <label class="f">Clave <span class="req">*</span> <span class="hint">Te la da el área de Marketing</span>
+            <input id="f-clave" type="password" autocomplete="off" required>
+          </label>
+          <label class="inline"><input id="f-recordar" type="checkbox" checked> Recordar la clave en este equipo</label>
+        </div>
+      </fieldset>
+    </div>
+
+    <aside class="calc" aria-live="polite">
+      <h3>Cálculo automático</h3>
+      <div class="kv"><span>Trimestre</span><b id="c-trim">—</b></div>
+      <div class="kv"><span>Gasto S21</span><b id="c-s21">$0</b></div>
+      <div class="kv"><span>% gasto S21</span><b id="c-pct">—</b></div>
+      <div class="kv big"><span>ROI</span><b id="c-roi">—</b></div>
+      <div class="kv"><span>Crec. vs año anterior</span><b id="c-crec">—</b></div>
+      <p class="q">ROI = (utilidad real − gasto total) ÷ gasto total</p>
+      <button class="btn primary" type="submit" id="save-btn">Enviar evento</button>
+      <button class="btn ghost" type="button" id="reset-btn">Limpiar formulario</button>
+      <div class="msg" id="form-msg" role="status"></div>
+    </aside>
+  </form>
+
+  <section class="done" id="done" hidden>
+    <h2>Evento registrado</h2>
+    <p>Quedó guardado en la hoja compartida de eventos.</p>
+    <dl id="done-list"></dl>
+    <button class="btn primary" type="button" id="again-btn">Registrar otro evento</button>
+  </section>
+</main>
+<footer>Los datos se guardan en la hoja de Google del área de Marketing. Esta página no muestra información registrada.</footer>
+
+<datalist id="dl-ciudad"></datalist>
+<datalist id="dl-resp"></datalist>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CFG = window.EVENTOS_CONFIG || {};
+  var URL_SCRIPT = (CFG.urlScript || "").trim();
+  var TIPOS = ["After office", "Activación", "Apoyo a canal", "Almuerzo", "Desayuno", "Evento", "Feria", "Hands on / Capacitación", "Lanzamiento", "Promoción", "Showroom", "Otro"];
+  var CIUDADES = ["Quito", "Guayaquil", "Cuenca", "Ambato", "Santo Domingo", "Manta", "Machala", "Loja", "Nacional"];
+  var MARCAS = ["HP", "Dell", "Lenovo", "Asus", "Epson", "Canon", "Brother", "Zebra", "TP-Link", "AMD", "Adata", "Logitech", "LG", "Whirlpool", "Samsung", "Xiaomi", "3nStar", "AOC", "Genius", "Mibro", "De Wallet", "Teros", "Eaton", "Nvidia"];
+  var KEY_STORE = "eventosS21.clave";
+
+  function $(id) { return document.getElementById(id); }
+  function num(v) { if (v === "" || v == null) return null; var n = Number(v); return isFinite(n) ? n : null; }
+  function money2(n) { return n == null ? "—" : "$" + n.toLocaleString("es-EC", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function pct(n) { return n == null ? "—" : (n * 100).toLocaleString("es-EC", { maximumFractionDigits: 1 }) + "%"; }
+  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  // ---- opciones ----
+  TIPOS.forEach(function (t) { var o = document.createElement("option"); o.value = t; o.textContent = t; $("f-tipo").appendChild(o); });
+  function fillList(id, items) { items.forEach(function (v) { var o = document.createElement("option"); o.value = v; $(id).appendChild(o); }); }
+  fillList("dl-ciudad", CIUDADES);
+  fillList("dl-resp", CFG.responsables || []);
+  var saved = load(KEY_STORE); if (saved) $("f-clave").value = saved;
+
+  // ---- marcas ----
+  var marcas = $("f-marcas"), chips = $("brand-chips");
+  function brands() { return marcas.value.split(/[,;\/]+/).map(function (s) { return s.trim(); }).filter(Boolean); }
+  function renderChips() {
+    var cur = brands().map(function (s) { return s.toLowerCase(); });
+    chips.textContent = "";
+    MARCAS.forEach(function (m) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = m;
+      b.className = "chip" + (cur.indexOf(m.toLowerCase()) >= 0 ? " on" : "");
+      b.addEventListener("click", function () {
+        var list = brands(), i = list.map(function (x) { return x.toLowerCase(); }).indexOf(m.toLowerCase());
+        if (i >= 0) list.splice(i, 1); else list.push(m);
+        marcas.value = list.join(", "); renderChips(); marcas.focus();
+      });
+      chips.appendChild(b);
+    });
+  }
+  marcas.addEventListener("input", renderChips);
+  renderChips();
+
+  // ---- cálculos ----
+  var form = $("ev-form");
+  function radio(name) { var r = form.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
+  function read() {
+    return {
+      evento: $("f-evento").value.trim(), fecha: $("f-fecha").value, fechaFin: $("f-fechaFin").value,
+      ciudad: $("f-ciudad").value.trim(), tipo: $("f-tipo").value, responsable: $("f-responsable").value.trim().toUpperCase(),
+      segmento: radio("segmento"), grupo: radio("grupo"),
+      asistentes: num($("f-asistentes").value), leads: num($("f-leads").value), marcas: brands().join(", "),
+      gastoTotal: num($("f-gastoTotal").value), aporteMarcas: num($("f-aporteMarcas").value), gastoMarcas: num($("f-gastoMarcas").value),
+      utilidad: num($("f-utilidad").value), ventasAA: num($("f-ventasAA").value), ventasActual: num($("f-ventasActual").value),
+      encuesta: radio("encuesta") || "NO", linkEncuesta: $("f-linkEncuesta").value.trim(), observaciones: $("f-observaciones").value.trim(),
+    };
+  }
+  function derive(d) {
+    var s21 = d.gastoTotal == null ? null : Math.max(0, Math.round((d.gastoTotal - (d.gastoMarcas || 0)) * 100) / 100);
+    var m = d.fecha ? Number(d.fecha.slice(5, 7)) : 0;
+    return {
+      s21: s21, pct: d.gastoTotal ? s21 / d.gastoTotal : null,
+      roi: d.utilidad != null && d.gastoTotal ? (d.utilidad - d.gastoTotal) / d.gastoTotal : null,
+      crec: d.ventasAA && d.ventasActual != null ? d.ventasActual / d.ventasAA - 1 : null,
+      trim: m ? "T" + Math.ceil(m / 3) + " " + d.fecha.slice(0, 4) : null,
+    };
+  }
+  function update() {
+    var c = derive(read());
+    $("f-gastoS21").value = c.s21 == null ? "" : c.s21.toFixed(2);
+    $("c-trim").textContent = c.trim || "—";
+    $("c-s21").textContent = money2(c.s21);
+    $("c-pct").textContent = pct(c.pct);
+    $("c-roi").textContent = pct(c.roi);
+    $("c-crec").textContent = pct(c.crec);
+  }
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  update();
+
+  function validate(d, clave) {
+    var miss = [];
+    if (!d.evento) miss.push("nombre del evento");
+    if (!d.fecha) miss.push("fecha");
+    if (!d.ciudad) miss.push("ciudad");
+    if (!d.tipo) miss.push("tipo de evento");
+    if (!d.responsable) miss.push("responsable");
+    if (!d.segmento) miss.push("segmento");
+    if (!d.grupo) miss.push("grupo objetivo");
+    if (d.gastoTotal == null) miss.push("gasto total");
+    if (!clave) miss.push("clave del equipo");
+    if (miss.length) return "Falta completar: " + miss.join(", ") + ".";
+    if (d.fechaFin && d.fechaFin < d.fecha) return "La fecha de cierre no puede ser anterior a la fecha del evento.";
+    if (d.gastoMarcas != null && d.gastoMarcas > d.gastoTotal) return "El gasto cubierto por marcas no puede superar el gasto total.";
+    return "";
+  }
+
+  // ---- envío ----
+  var sending = false, pendingId = null;
+  function setMsg(t) { $("form-msg").textContent = t; }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (sending) return;
+    var d = read(), clave = $("f-clave").value.trim();
+    var err = validate(d, clave);
+    if (err) { setMsg(err); return; }
+    if (!URL_SCRIPT) { setMsg("La página aún no está conectada a la hoja de Google. Avisa al área de Marketing."); return; }
+    if (!pendingId) pendingId = "ev-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+    sending = true; $("save-btn").disabled = true; $("save-btn").textContent = "Enviando…"; setMsg("");
+    var payload = Object.assign({ id: pendingId, clave: clave }, d);
+    fetch(URL_SCRIPT, { method: "POST", body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok) {
+          if (res && res.error === "clave") { setMsg("La clave del equipo no es correcta. Revísala con el área de Marketing."); store(KEY_STORE, null); }
+          else setMsg((res && res.mensaje) || "La hoja rechazó el registro. Inténtalo de nuevo.");
+          return;
+        }
+        store(KEY_STORE, $("f-recordar").checked ? clave : null);
+        showDone(d, derive(d));
+        pendingId = null;
+      })
+      .catch(function () { setMsg("No se pudo conectar con la hoja de Google. Revisa tu internet e inténtalo de nuevo; no se duplicará el registro."); })
+      .then(function () { sending = false; $("save-btn").disabled = false; $("save-btn").textContent = "Enviar evento"; });
+  });
+
+  function showDone(d, c) {
+    var rows = [["Evento", d.evento], ["Fecha", d.fecha.split("-").reverse().join("/")], ["Trimestre", c.trim], ["Responsable", d.responsable],
+      ["Gasto total", money2(d.gastoTotal)], ["Gasto S21", money2(c.s21)], ["ROI", pct(c.roi)]];
+    var dl = $("done-list"); dl.textContent = "";
+    rows.forEach(function (r) { var dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = r[0]; dd.textContent = r[1] || "—"; dl.appendChild(dt); dl.appendChild(dd); });
+    form.hidden = true; $("done").hidden = false; window.scrollTo(0, 0);
+  }
+  function clearForm() {
+    var clave = $("f-clave").value, rec = $("f-recordar").checked;
+    form.reset(); $("f-clave").value = clave; $("f-recordar").checked = rec;
+    pendingId = null; renderChips(); update(); setMsg("");
+  }
+  $("again-btn").addEventListener("click", function () { clearForm(); $("done").hidden = true; form.hidden = false; $("f-evento").focus(); });
+  $("reset-btn").addEventListener("click", clearForm);
+
+  // ---- estado de conexión ----
+  function status(kind, text) { $("st-dot").className = "dot" + (kind ? " " + kind : ""); $("st-text").textContent = text; }
+  if (!URL_SCRIPT) {
+    status("err", "Sin configurar");
+    var n = $("notice"); n.hidden = false; n.className = "notice bad";
+    n.textContent = "Falta conectar la página con la hoja de Google: pega la URL del script en config.js (ver GUIA.md).";
+  } else {
+    fetch(URL_SCRIPT).then(function (r) { return r.json(); })
+      .then(function (res) { if (res && res.ok) status("ok", "Conectado a la hoja"); else status("err", "La hoja no responde"); })
+      .catch(function () { status("err", "La hoja no responde"); });
+  }
+})();
+</script>
+</body>
+</html>
